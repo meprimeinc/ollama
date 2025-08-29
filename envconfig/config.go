@@ -185,6 +185,8 @@ var (
 	ContextLength = Uint("OLLAMA_CONTEXT_LENGTH", 4096)
 	// Auth enables authentication between the Ollama client and server
 	UseAuth = Bool("OLLAMA_AUTH")
+	// APIKeys contains comma-separated list of valid API keys for authentication
+	APIKeys = String("OLLAMA_API_KEYS")
 	// Enable the new memory estimation logic
 	NewMemoryEstimates = Bool("OLLAMA_NEW_ESTIMATES")
 )
@@ -273,6 +275,8 @@ func AsMap() map[string]EnvVar {
 		"OLLAMA_CONTEXT_LENGTH":    {"OLLAMA_CONTEXT_LENGTH", ContextLength(), "Context length to use unless otherwise specified (default: 4096)"},
 		"OLLAMA_NEW_ENGINE":        {"OLLAMA_NEW_ENGINE", NewEngine(), "Enable the new Ollama engine"},
 		"OLLAMA_NEW_ESTIMATES":     {"OLLAMA_NEW_ESTIMATES", NewMemoryEstimates(), "Enable the new memory estimation logic"},
+		"OLLAMA_AUTH":              {"OLLAMA_AUTH", UseAuth(), "Enable authentication for API endpoints"},
+		"OLLAMA_API_KEYS":          {"OLLAMA_API_KEYS", APIKeys(), "Comma-separated list of valid API keys"},
 
 		// Informational
 		"HTTP_PROXY":  {"HTTP_PROXY", String("HTTP_PROXY")(), "HTTP proxy"},

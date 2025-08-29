@@ -274,6 +274,80 @@ curl http://localhost:11434/api/chat -d '{
 
 See the [API documentation](./docs/api.md) for all endpoints.
 
+### API Authentication
+
+Ollama supports API key authentication to secure your server. When enabled, all API endpoints except `/api/version` require a valid API key.
+
+#### Enable Authentication
+
+Set the following environment variables:
+
+```shell
+# Enable authentication
+export OLLAMA_AUTH=true
+
+# Set one or more API keys (comma-separated)
+export OLLAMA_API_KEYS="your-secret-key-1,another-key-2,dev-key-123"
+```
+
+#### Using API Keys
+
+Include the API key in the `Authorization` header of your requests:
+
+```shell
+# Using Bearer token format (recommended)
+curl -H "Authorization: Bearer your-secret-key-1" \
+     -d '{"model": "llama3.2", "prompt": "Hello!"}' \
+     http://localhost:11434/api/generate
+
+# Or without Bearer prefix
+curl -H "Authorization: your-secret-key-1" \
+     -d '{"model": "llama3.2", "prompt": "Hello!"}' \
+     http://localhost:11434/api/generate
+```
+
+#### Client Libraries
+
+When using client libraries, pass the API key in the authorization header:
+
+**Python:**
+```python
+import requests
+
+headers = {
+    "Authorization": "Bearer your-secret-key-1",
+    "Content-Type": "application/json"
+}
+
+response = requests.post(
+    "http://localhost:11434/api/generate",
+    headers=headers,
+    json={"model": "llama3.2", "prompt": "Hello!"}
+)
+```
+
+**JavaScript:**
+```javascript
+const response = await fetch('http://localhost:11434/api/generate', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer your-secret-key-1',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    model: 'llama3.2',
+    prompt: 'Hello!'
+  })
+});
+```
+
+#### Notes
+
+- The `/api/version` endpoint is always accessible without authentication
+- Authentication is disabled by default for backward compatibility
+- Store API keys securely and use HTTPS in production
+- Multiple API keys can be configured for different clients or environments
+
 ## Community Integrations
 
 ### Web & Desktop
